@@ -567,6 +567,7 @@
   function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
 
   async function observeVirtual() {
+    if (!O.telp) O.telp = { ...TELS[O.tel] || TELS.ps1 };
     readTel();
     const p = O.telp, s = site(), f = forecast();
     if (s.code !== '500' && Number.isFinite(s.lat)) {
